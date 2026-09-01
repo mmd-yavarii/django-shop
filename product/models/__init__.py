@@ -1,2 +1,2 @@
-from .Product import Product
-from .stock import Stock
+from .productModel import Product
+from .stockModel import Stock

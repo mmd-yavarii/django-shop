@@ -1,5 +1,5 @@
 from django.db import models
-from .Product import Product
+from .productModel import Product
 
 # managers 
 class MainManager (models.Manager):
