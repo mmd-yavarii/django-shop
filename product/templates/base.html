@@ -1,0 +1,26 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>{% block title %}My Store{% endblock %}</title>
+
+        <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+
+        {% block extra_headers %}{% endblock %}
+    </head>
+
+    <body>
+        <!-- Header -->
+        {% include "partial/header.html" %}
+
+        <!-- Main -->
+        <main class="main-content">{% block content %} {% endblock %}</main>
+
+        <!-- Footer -->
+        {% include "partial/footer.html" %}
+    </body>
+</html>

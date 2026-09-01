@@ -6,4 +6,4 @@ def products_list (request):
     context = {
         "products" : products
     }
-    return render(request=request , template_name="" , context=context)
+    return render(request=request , template_name="product/products_list.html" , context=context)
