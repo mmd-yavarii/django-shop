@@ -1,0 +1,30 @@
+<div class="card">
+    <!-- Product Image -->
+    <div class="card-image-wrapper">
+        {% if product.discount %}
+        <span class="discount-badge"> -{{ product.discount }}% OFF</span>
+        {% endif %}
+
+        <div class="image-placeholder">
+            <span>No Image</span>
+        </div>
+    </div>
+
+    <!-- Product Content -->
+    <div class="card-content">
+        <!-- Product Title -->
+        <h3 class="card-title">{{ product.title }}</h3>
+
+        <!-- Product Price -->
+        <div class="price-container">
+            {% if product.discount %}
+            <span class="old-price"> ${{ product.price }} </span>
+            {% endif %}
+
+            <span class="final-price"> ${{ product.final_price }} </span>
+        </div>
+
+        <!-- Product Button -->
+        <a href="{% url 'product:product_details' product.id %}" class="see-product"> See Product </a>
+    </div>
+</div>

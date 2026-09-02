@@ -1,9 +1,15 @@
 from django.shortcuts import render
 from ..models.productModel import Product
 
-def products_list (request):
-    products = Product.objects.all()
+
+def products_list(request):
+    products = Product.published.all()
+
+    categories = list(set(Product.objects.values_list("category", flat=True).distinct() ))
+
     context = {
-        "products" : products
+        "products": products,
+        "categories": categories
     }
-    return render(request=request , template_name="product/products_list.html" , context=context)
+
+    return render(request,"product/products_list.html",context)

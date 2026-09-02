@@ -1,0 +1,669 @@
+/* =========================
+   Products Page
+========================= */
+
+.products-page {
+    width: 100%;
+}
+
+/* =========================
+   Products Header
+========================= */
+
+.products-header {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 40px 20px 10px;
+}
+
+.products-header h1 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.products-header p {
+    margin: 8px 0 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================
+   Products Container
+========================= */
+
+.products-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 24px;
+}
+
+/* =========================
+   Card
+========================= */
+
+.card {
+    overflow: hidden;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+/* =========================
+   Image
+========================= */
+
+.card-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    height: 240px;
+
+    overflow: hidden;
+
+    background-color: #f3f4f6;
+}
+
+/* =========================
+   Image Placeholder
+========================= */
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+}
+
+.image-placeholder span {
+    color: #9ca3af;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 0.3px;
+}
+
+/* =========================
+   Discount Badge
+========================= */
+
+.discount-badge {
+    position: absolute;
+
+    top: 14px;
+    left: 14px;
+
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 48px;
+    height: 27px;
+
+    padding: 0 9px;
+
+    border-radius: 7px;
+
+    background: #fff0f0;
+    color: #d32f2f;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    line-height: 1;
+    letter-spacing: 0.2px;
+
+    border: 1px solid rgba(211, 47, 47, 0.08);
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================
+   Card Content
+========================= */
+
+.card-content {
+    padding: 18px;
+}
+
+/* =========================
+   Title
+========================= */
+
+.card-title {
+    min-height: 45px;
+
+    margin: 0 0 12px;
+
+    color: #111827;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+/* =========================
+   Price
+========================= */
+
+.price-container {
+    min-height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 18px;
+}
+
+.old-price {
+    color: #9ca3af;
+
+    font-size: 13px;
+
+    text-decoration: line-through;
+}
+
+.final-price {
+    color: #111827;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =========================
+   See Product Button
+========================= */
+
+.see-product {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    background-color: #111827;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.see-product:hover {
+    background-color: #000000;
+    color: #ffffff;
+
+    transform: translateY(-1px);
+}
+
+/* =========================
+   Empty Products
+========================= */
+
+.empty-products {
+    grid-column: 1 / -1;
+
+    padding: 60px 20px;
+
+    color: #6b7280;
+
+    font-size: 15px;
+
+    text-align: center;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 1000px) {
+    .products-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* =========================
+   Small Tablet
+========================= */
+
+@media (max-width: 750px) {
+    .products-header {
+        padding: 30px 20px 5px;
+    }
+
+    .products-header h1 {
+        font-size: 26px;
+    }
+
+    .products-container {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 18px;
+    }
+
+    .card-image-wrapper {
+        height: 220px;
+    }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 500px) {
+    .products-header {
+        padding: 25px 15px 5px;
+    }
+
+    .products-header h1 {
+        font-size: 24px;
+    }
+
+    .products-header p {
+        font-size: 13px;
+    }
+
+    .products-container {
+        grid-template-columns: 1fr;
+
+        padding: 20px 15px;
+
+        gap: 20px;
+    }
+
+    .card-image-wrapper {
+        height: 260px;
+    }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 350px) {
+    .products-header h1 {
+        font-size: 22px;
+    }
+
+    .card-image-wrapper {
+        height: 220px;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .discount-badge {
+        top: 12px;
+        left: 12px;
+    }
+}
+
+/* =========================
+   Search Form
+========================= */
+
+.search-form {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 0 20px 10px;
+}
+
+/* =========================
+   Search Box
+========================= */
+
+.search-box {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 4px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.search-box:focus-within {
+    border-color: #111827;
+
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.07);
+}
+
+/* =========================
+   Search Input
+========================= */
+
+.search-box input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 44px;
+
+    padding: 0 14px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #111827;
+
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #9ca3af;
+}
+
+/* =========================
+   Search Button
+========================= */
+
+.search-button {
+    height: 44px;
+
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: #111827;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.search-button:hover {
+    background-color: #000000;
+}
+
+/* =========================
+   Filter Toggle
+========================= */
+
+.filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+
+    background-color: #ffffff;
+    color: #374151;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.filter-toggle:hover {
+    background-color: #f9fafb;
+
+    border-color: #d1d5db;
+}
+
+/* =========================
+   Filter Arrow
+========================= */
+
+.filter-arrow {
+    font-size: 16px;
+
+    transition: transform 0.25s ease;
+}
+
+.filter-toggle.active .filter-arrow {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   Filters
+========================= */
+
+.filters {
+    display: grid;
+
+    grid-template-columns:
+        1.3fr
+        1fr
+        1fr
+        1.3fr
+        auto;
+
+    gap: 12px;
+
+    max-height: 0;
+
+    margin-top: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    transition:
+        max-height 0.3s ease,
+        opacity 0.2s ease,
+        margin-top 0.3s ease;
+}
+
+/* =========================
+   Open Filters
+========================= */
+
+.filters.open {
+    max-height: 300px;
+
+    margin-top: 14px;
+
+    opacity: 1;
+}
+
+/* =========================
+   Filter Group
+========================= */
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.filter-group label {
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* =========================
+   Inputs & Select
+========================= */
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+
+    height: 40px;
+
+    padding: 0 11px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    outline: none;
+
+    background-color: #ffffff;
+    color: #374151;
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #111827;
+
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.07);
+}
+
+/* =========================
+   Apply Button
+========================= */
+
+.filter-button {
+    align-self: end;
+
+    height: 40px;
+
+    padding: 0 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #111827;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.filter-button:hover {
+    background-color: #000000;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 900px) {
+    .filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters.open {
+        max-height: 500px;
+    }
+
+    .filter-button {
+        width: 100%;
+    }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 550px) {
+    .search-form {
+        padding: 0 15px 10px;
+    }
+
+    .search-button {
+        padding: 0 15px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .filters.open {
+        max-height: 700px;
+    }
+
+    .filter-group input,
+    .filter-group select,
+    .filter-button {
+        height: 42px;
+    }
+}

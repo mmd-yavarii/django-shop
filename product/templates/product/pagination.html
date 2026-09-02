@@ -1,0 +1,11 @@
+{% load static %} {% block extra_headers %}
+<link rel="stylesheet" href="{% static 'css/product/pagination.css' %}" />
+{% endblock %}
+
+<div class="pagination">
+    <button class="pagination-btn">Prev</button>
+
+    <span class="pagination-info"> Page 1 of 5 </span>
+
+    <button class="pagination-btn pagination-next">Next</button>
+</div>

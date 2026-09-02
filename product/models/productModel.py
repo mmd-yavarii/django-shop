@@ -32,6 +32,7 @@ class Product (models.Model):
     owner = models.ForeignKey(User , on_delete=models.CASCADE , related_name="products")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True )
+    category = models.CharField(max_length=100)
 
     class Status (models.TextChoices):
         DRAFT = ("DR" , "drft")

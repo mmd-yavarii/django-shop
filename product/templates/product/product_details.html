@@ -1,0 +1,69 @@
+{% extends "base.html" %} {% load static %} {% block extra_headers %}
+<link rel="stylesheet" href="{% static 'css/product/product_details.css' %}" />
+{% endblock %} {% block content %}
+
+<main class="product-page">
+    <div class="product-container">
+        <!-- Product image -->
+        <section class="product-image-section">
+            {% if product.image %}
+            <img class="product-image" src="{{ product.image.url }}" alt="{{ product.title }}" />
+            {% else %}
+            <div class="product-image-placeholder">No image available</div>
+            {% endif %}
+        </section>
+
+        <!-- Product information -->
+        <section class="product-info">
+            <span class="product-category"> {{ product.category }} </span>
+
+            <h1 class="product-title">{{ product.title }}</h1>
+
+            <div class="product-price">
+                {% if product.discount > 0 %}
+
+                <span class="old-price"> ${{ product.price }} </span>
+
+                <span class="discount"> {{ product.discount }}% OFF </span>
+
+                <span class="final-price"> ${{ product.final_price }} </span>
+
+                {% else %}
+
+                <span class="final-price"> ${{ product.price }} </span>
+
+                {% endif %}
+            </div>
+
+            {% if product.description %}
+
+            <div class="product-description">
+                <h2>Description</h2>
+
+                <p>{{ product.description }}</p>
+            </div>
+
+            {% endif %}
+
+            <div class="product-meta">
+                <div>
+                    <span>Category</span>
+                    <strong>{{ product.category }}</strong>
+                </div>
+
+                <div>
+                    <span>Added</span>
+                    <strong> {{ product.created_at|date:"M d, Y" }} </strong>
+                </div>
+            </div>
+
+            <div class="product-actions">
+                <button type="button" class="add-to-cart">Add to cart</button>
+
+                <button type="button" class="buy-now" onclick="history.back()">Back</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+{% endblock %}

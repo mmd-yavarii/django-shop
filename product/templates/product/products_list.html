@@ -1,6 +1,26 @@
-{% extends "base.html"%}
+{% extends "base.html" %} {% load static %} {% block extra_headers %}
+<link rel="stylesheet" href="{% static 'css/product/products.css' %}" />
+{% endblock %} {% block content %}
 
-<!-- content -->
-{% block content %}
-<h1>hello</h1>
+<section class="products-page">
+    <!-- serach or filter -->
+    {% include "product/search_filter.html" with categories=categories%}
+
+    <div class="products-header">
+        <h1>Products</h1>
+
+        <p>Explore our latest products.</p>
+    </div>
+
+    <div class="products-container">
+        {% for product in products %} {% include "product/card.html" with product=product %} {% empty %}
+
+        <p class="empty-products">No products found.</p>
+
+        {% endfor %}
+    </div>
+
+    {% include "product/pagination.html" %}
+</section>
+
 {% endblock %}
