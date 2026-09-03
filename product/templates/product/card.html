@@ -1,30 +1,58 @@
-<div class="card">
-    <!-- Product Image -->
-    <div class="card-image-wrapper">
+{% load static %} {% block extra_headers %}
+<link rel="stylesheet" href="{% static 'css/product/csrd.css' %}" />
+{% endblock %}
+
+<div class="product-card">
+    <!-- =========================
+         Product Image
+    ========================== -->
+
+    <div class="product-card__media">
         {% if product.discount %}
-        <span class="discount-badge"> -{{ product.discount }}% OFF</span>
+        <span class="product-card__discount"> -{{ product.discount }}% </span>
         {% endif %}
 
-        <div class="image-placeholder">
+        <div class="product-card__image">
             <span>No Image</span>
         </div>
+
+        <div class="product-card__overlay"></div>
     </div>
 
-    <!-- Product Content -->
-    <div class="card-content">
-        <!-- Product Title -->
-        <h3 class="card-title">{{ product.title }}</h3>
+    <!-- =========================
+         Product Content
+    ========================== -->
 
-        <!-- Product Price -->
-        <div class="price-container">
-            {% if product.discount %}
-            <span class="old-price"> ${{ product.price }} </span>
-            {% endif %}
+    <div class="product-card__content">
+        <!-- Product Info -->
+        <div class="product-card__info">
+            <h3 class="product-card__title">{{ product.title }}</h3>
 
-            <span class="final-price"> ${{ product.final_price }} </span>
+            <p class="product-card__description">{{ product.description|truncatewords:8 }}</p>
         </div>
 
-        <!-- Product Button -->
-        <a href="{% url 'product:product_details' product.id %}" class="see-product"> See Product </a>
+        <!-- =========================
+             Price + Action
+        ========================== -->
+
+        <div class="product-card__bottom">
+            <!-- Pricing -->
+            <div class="product-card__pricing">
+                {% if product.discount %}
+                <span class="product-card__old-price"> ${{ product.price }} </span>
+                {% endif %}
+
+                <span class="product-card__price"> ${{ product.final_price }} </span>
+            </div>
+
+            <!-- Product Button -->
+            <a href="{% url 'product:product_details' product.id %}" class="product-card__button" aria-label="View {{ product.title }}">
+                <span class="product-card__button-text"> See Product </span>
+
+                <svg class="product-card__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
     </div>
 </div>

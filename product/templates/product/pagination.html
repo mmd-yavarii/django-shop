@@ -3,9 +3,17 @@
 {% endblock %}
 
 <div class="pagination">
-    <button class="pagination-btn">Prev</button>
+    {% if page_info.curr > 1 %}
+    <a href="?page={{ page_info.curr|add:'-1' }}" class="pagination-btn">Prev</a>
+    {% else %}
+    <button class="pagination-btn" disabled>Prev</button>
+    {% endif %}
 
-    <span class="pagination-info"> Page 1 of 5 </span>
+    <span class="pagination-info"> Page {{page_info.curr}} of {{page_info.max}} </span>
 
-    <button class="pagination-btn pagination-next">Next</button>
+    {% if page_info.curr < page_info.max %}
+    <a href="?page={{page_info.curr|add:1}}" class="pagination-btn pagination-next">Next</a>
+    {% else %}
+    <button class="pagination-btn pagination-next" disabled>Next</button>
+    {% endif %}
 </div>

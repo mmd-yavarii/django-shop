@@ -3,14 +3,14 @@
 {% endblock %} {% block content %}
 
 <section class="products-page">
-    <!-- serach or filter -->
-    {% include "product/search_filter.html" with categories=categories%}
-
+    <!-- all products -->
     <div class="products-header">
-        <h1>Products</h1>
-
+        <h1>All Products</h1>
         <p>Explore our latest products.</p>
     </div>
+
+    <!-- serach or filter -->
+    {% include "product/search_filter.html" with categories=categories filters=filters%}
 
     <div class="products-container">
         {% for product in products %} {% include "product/card.html" with product=product %} {% empty %}
@@ -20,7 +20,7 @@
         {% endfor %}
     </div>
 
-    {% include "product/pagination.html" %}
+    {% include "product/pagination.html" with page_info=page_info%}
 </section>
 
 {% endblock %}

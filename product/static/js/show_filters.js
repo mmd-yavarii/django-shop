@@ -1,10 +1,13 @@
-const filterToggle = document.getElementById('filter-toggle');
-const filters = document.getElementById('filters');
+document.addEventListener('DOMContentLoaded', function () {
+    const toggleBtn = document.getElementById('filter-toggle');
+    const filtersPanel = document.getElementById('filters');
 
-filterToggle.addEventListener('click', () => {
-    const isOpen = filters.classList.toggle('open');
+    if (!toggleBtn || !filtersPanel) return;
 
-    filterToggle.classList.toggle('active', isOpen);
+    toggleBtn.addEventListener('click', function () {
+        const isOpen = filtersPanel.classList.toggle('open');
 
-    filterToggle.setAttribute('aria-expanded', isOpen);
+        toggleBtn.classList.toggle('active', isOpen);
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
 });
